@@ -14,6 +14,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   process.env.ROUTES_KEY = env.ROUTES_KEY || "";
   return {
+    base: "./",
     plugins: [
       tailwind(),
       {

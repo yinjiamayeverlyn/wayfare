@@ -5,7 +5,7 @@ import JSZip from "jszip";
 import { bundle, download } from "./backup";
 import { db, today, type Settings } from "./db";
 import { filename, folders } from "./names";
-import { calculate, odo, num, routeUrl, source, type Entry } from "./calc";
+import { calculate, odo, num, routeUrl, source, sum, type Entry } from "./calc";
 type Cell = string | number | null;
 type Grid = Cell[][];
 function csv(grid: Grid) {
@@ -48,6 +48,12 @@ export async function report(
   const names = (e: Entry) => e.files.map((d) => d.exportName).join("\n");
   const status = (e: Entry) =>
     e.missing.length ? "Missing · " + e.r.status : e.r.status;
+  const approved = (list: Entry[]) =>
+    sum(list.map((e) => e.r.status === "Approved" ? e.amount : null));
+  const verified = (list: Entry[]) =>
+    sum(list.map((e) =>
+      ["Approved", "Verified"].includes(e.r.status) ? e.amount : null,
+    ));
   const sheets: Record<string, Grid> = {
     Summary: [
       ["Measure", "Value"],
@@ -60,16 +66,16 @@ export async function report(
       ["Journeys", drives.length],
       ["Known Maps KM", data.distance],
       ["Rate", c.rate],
-      ["Approved mileage", total(drives)],
-      ["Approved toll expenses", total(tolls)],
-      ["Approved self-drive", total([...drives, ...tolls])],
+      ["Approved mileage", approved(drives)],
+      ["Approved toll expenses", approved(tolls)],
+      ["Approved self-drive", approved([...drives, ...tolls])],
       ["Grab trips", grabs.length],
-      ["Approved Grab", total(grabs)],
-      ["Approved overall", total(entries)],
-      ["Estimated", total(entries, "estimated")],
-      ["Verified incl. approved", total(entries, "verified")],
+      ["Approved Grab", approved(grabs)],
+      ["Approved overall", approved(entries)],
+      ["Estimated", total(entries)],
+      ["Verified incl. approved", verified(entries)],
       ["Missing items", issues.length],
-      ["Review", data.review],
+      ["Review", issues.length],
     ],
     "All Records": [
       [
@@ -110,7 +116,7 @@ export async function report(
           e.toll ? e.amount : num(f.toll),
           num(f.other),
           e.grab ? e.amount : null,
-          e.approved ? e.amount : null,
+          e.r.status === "Approved" ? e.amount : null,
           status(e),
           [
             f.remarks,
@@ -161,9 +167,9 @@ export async function report(
           r.f.purpose,
           e.km,
           c.rate,
-          e.approved ? e.amount : null,
-          total(ts),
-          e.approved ? total([e, ...ts]) : null,
+          e.r.status === "Approved" ? e.amount : null,
+          approved(ts),
+          e.r.status === "Approved" ? approved([e, ...ts]) : null,
           e.start,
           e.end,
           e.delta,

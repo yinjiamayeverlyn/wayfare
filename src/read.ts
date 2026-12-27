@@ -5,6 +5,7 @@ import type { Kind } from "./db";
 import { createWorker } from "tesseract.js";
 import exifr from "exifr";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+const ocrUrl = new URL("./ocr/", document.baseURI).href;
 export async function read(
   blob: Blob,
   pdf: boolean,
@@ -24,9 +25,9 @@ export async function read(
     signal.throwIfAborted();
     worker ??= await createWorker("eng+chi_sim", 1, {
       cacheMethod: "none",
-      workerPath: "/ocr/worker.min.js",
-      corePath: "/ocr/tesseract-core-lstm.wasm.js",
-      langPath: location.origin + "/ocr",
+      workerPath: ocrUrl + "worker.min.js",
+      corePath: ocrUrl + "tesseract-core-lstm.wasm.js",
+      langPath: ocrUrl,
       logger: (m) =>
         progress(m.status + " " + Math.round(m.progress * 100) + "%"),
     });

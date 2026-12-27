@@ -118,7 +118,7 @@ export function Routes({ r, evidence }: { r: Row; evidence: Row[] }) {
   }
   async function retrieve() {
     try {
-      const result = await fetch("/api/routes", {
+      const result = await fetch(new URL("api/routes", document.baseURI), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

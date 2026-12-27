@@ -68,7 +68,7 @@ window.addEventListener("unhandledrejection", (e) => fail(e.reason));
 function Preferences({ p,c }: { p: Settings;c:Claim }) {
   const [api, set] = useState(false);
   useEffect(() => {
-    fetch("/api/routes")
+    fetch(new URL("api/routes", document.baseURI))
       .then((r) => r.json())
       .then((o) => set(o.enabled))
       .catch(() => set(false));
