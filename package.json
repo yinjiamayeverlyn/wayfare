@@ -1,0 +1,37 @@
+{
+  "name": "travel-claim",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@playwright/test": "latest",
+    "@tailwindcss/vite": "4",
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "@tesseract.js-data/eng": "latest",
+    "@types/google.maps": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "dexie": "latest",
+    "dexie-react-hooks": "latest",
+    "exceljs": "latest",
+    "exifr": "latest",
+    "fake-indexeddb": "^6.2.9",
+    "jszip": "latest",
+    "lucide-react": "latest",
+    "pdfjs-dist": "5",
+    "prettier": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "tailwindcss": "4",
+    "tesseract.js": "6",
+    "tesseract.js-core": "6",
+    "typescript": "5",
+    "vite": "7",
+    "zod": "latest"
+  }
+}
